@@ -63,8 +63,6 @@ class DefaultServerStartCommand(ServerStartCommand):
         return [self._binary_location, "server", str(argument_file_path)]
 
 
-# TODO(T120824066): Break this class down into smaller pieces. Ideally, one
-# class per command.
 class Base(abc.ABC):
     @abc.abstractmethod
     def get_dot_pyre_directory(self) -> Path:
