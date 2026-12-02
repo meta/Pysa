@@ -848,7 +848,7 @@ module PyrePysaApi = struct
           scalar_properties = ScalarTypeProperties.integer;
           classes =
             Some
-              (PyreflyTypes.ClassesFromType.from_class (class_id ~module_id:116 ~local_class_id:5));
+              (PyreflyTypes.ClassesFromType.from_class (class_id ~module_id:117 ~local_class_id:5));
         }
     | Type.Primitive "str" ->
         {
@@ -856,7 +856,7 @@ module PyrePysaApi = struct
           scalar_properties = ScalarTypeProperties.none;
           classes =
             Some
-              (PyreflyTypes.ClassesFromType.from_class (class_id ~module_id:116 ~local_class_id:10));
+              (PyreflyTypes.ClassesFromType.from_class (class_id ~module_id:117 ~local_class_id:10));
         }
     | Type.Primitive "test.Foo" ->
         {

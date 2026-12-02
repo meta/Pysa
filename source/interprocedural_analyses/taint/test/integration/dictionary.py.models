@@ -3952,7 +3952,7 @@
   "data": {
     "callable": "builtins.dict.__getitem__",
     "filename": "builtins.pyi",
-    "callable_line": 3756,
+    "callable_line": 3792,
     "tito": [
       {
         "port": "formal(self, position=0, positional_only)[*]",
@@ -3980,7 +3980,7 @@
   "data": {
     "callable": "builtins.dict.get",
     "filename": "builtins.pyi",
-    "callable_line": 3721,
+    "callable_line": 3757,
     "tito": [
       {
         "port": "formal(__default, position=2, positional_only)",
@@ -4383,7 +4383,7 @@
   "data": {
     "callable": "typing.Mapping.__getitem__",
     "filename": "typing.pyi",
-    "callable_line": 869,
+    "callable_line": 913,
     "tito": [
       {
         "port": "formal(self, position=0, positional_only)[*]",
@@ -4411,7 +4411,7 @@
   "data": {
     "callable": "typing.Mapping.get",
     "filename": "typing.pyi",
-    "callable_line": 877,
+    "callable_line": 921,
     "tito": [
       {
         "port": "formal(default, position=2, positional_only)",
@@ -4450,7 +4450,7 @@
   "data": {
     "callable": "typing.MutableMapping.update",
     "filename": "typing.pyi",
-    "callable_line": 944,
+    "callable_line": 988,
     "tito": [
       {
         "port": "formal(**kwargs, excluded=[self])",
