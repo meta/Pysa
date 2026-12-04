@@ -4,8 +4,46 @@ Higher order call graphs
   "callable": "Function{callables.$toplevel}",
   "returned_callables": [],
   "calls": {
-    "13:14-13:36": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
-    "14:15-14:38": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
+    "13:14-13:36": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 0,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
+    "14:15-14:38": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 1,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 1,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
     "17:29-17:63|artificial-call|subscript-get-item": {
       "call": { "unresolved": [ "UnresolvedMagicDunderAttrDueToNoBase" ] }
     },
@@ -35,8 +73,46 @@ Higher order call graphs
     "29:29-29:78|artificial-call|subscript-get-item": {
       "call": { "unresolved": [ "UnresolvedMagicDunderAttr" ] }
     },
-    "37:14-37:36": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
-    "38:15-38:38": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
+    "37:14-37:36": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 2,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 2,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
+    "38:15-38:38": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 3,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 3,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
     "41:20-41:54|artificial-call|subscript-get-item": {
       "call": { "unresolved": [ "UnresolvedMagicDunderAttrDueToNoBase" ] }
     }

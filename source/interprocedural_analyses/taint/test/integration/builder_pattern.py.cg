@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{builder_pattern.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{builder_pattern.test_chained_class_setter}": [
     "Function{pysa._test_sink}", "Function{pysa._test_source}",
     "Method{builder_pattern.Builder.__init__}",

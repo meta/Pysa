@@ -4,12 +4,65 @@ Higher order call graphs
   "callable": "Function{decorator.$toplevel}",
   "returned_callables": [],
   "calls": {
-    "13:4-13:18": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
+    "13:4-13:18": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.ParamSpec.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 0,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
     "173:7-173:35": {
-      "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] }
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 1,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
     },
     "299:4-299:16": {
-      "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] }
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 1,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 2,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
     }
   }
 }

@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{callables.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{callables.async_execute_event_processor}": [
     "Function{callables.get_event_processors}",
     "Function{pysa._test_source}", "Method{builtins.list.__iter__}",

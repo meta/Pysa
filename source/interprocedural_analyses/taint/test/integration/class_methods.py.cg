@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{class_methods.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{class_methods.bar}": [
     "Function{pysa._test_source}", "Method{class_methods.Test.foo}"
   ],

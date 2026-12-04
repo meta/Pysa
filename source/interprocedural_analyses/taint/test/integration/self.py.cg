@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{self.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{self.foo_class_attributes}": [
     "ClassTypeAttribute{self.Foo.tainted_class}", "Function{pysa._test_sink}"
   ],

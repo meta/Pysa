@@ -1,6 +1,10 @@
 @generated
 Call dependencies
 {
+  "Function{decorator.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.ParamSpec.__new__}",
+    "Method{typing.TypeVar.__new__}"
+  ],
   "Function{decorator._strip_first_parameter_.inner}[captured_variable(f, decorator._strip_first_parameter_)=Function{decorator.decorated}]": [
     "Function{decorator.decorated}"
   ],

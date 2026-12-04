@@ -4,8 +4,46 @@ Higher order call graphs
   "callable": "Function{str_decorated_repr.$toplevel}",
   "returned_callables": [],
   "calls": {
-    "9:4-9:16": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } },
-    "10:8-10:24": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } }
+    "9:4-9:16": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 0,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    },
+    "10:8-10:24": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 1,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 1,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    }
   }
 }
 {

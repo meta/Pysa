@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{sanitize_obscure.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{sanitize_obscure.no_propagation_of_a_sink_via_parameter_tito}": [
     "Function{sanitize_obscure.a_sink}",
     "Function{sanitize_obscure.sanitize_parameter_sink_a_tito}"

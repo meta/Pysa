@@ -1,6 +1,10 @@
 @generated
 Call dependencies
 {
+  "Function{closure.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.ParamSpec.__new__}",
+    "Method{typing.TypeVar.__new__}"
+  ],
   "Function{closure.async_nonlocal_closure_tito_ignore_decorator}": [
     "Function{closure.async_tito}[formal(function, position=0)=Function{closure.async_nonlocal_closure_tito_ignore_decorator.inner}]",
     "Function{pysa._test_sink}", "Function{pysa._test_source}"

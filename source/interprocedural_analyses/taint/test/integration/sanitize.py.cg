@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{sanitize.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{sanitize.combine_sanitize_a_sink_b_sink_in_source_trace}": [
     "Function{sanitize.propagation_of_sanitize_a_sink_in_source_trace}",
     "Function{sanitize.sanitize_b_sink_tito}"

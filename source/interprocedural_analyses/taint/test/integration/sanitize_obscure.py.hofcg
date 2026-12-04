@@ -4,7 +4,26 @@ Higher order call graphs
   "callable": "Function{sanitize_obscure.$toplevel}",
   "returned_callables": [],
   "calls": {
-    "11:4-11:16": { "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] } }
+    "11:4-11:16": {
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 0,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
+    }
   }
 }
 {

@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{dictionary.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{dictionary.analyze_getitem_index_backward}": [
     "Function{pysa._test_sink}", "Method{builtins.dict.__getitem__}"
   ],

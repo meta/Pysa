@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{taint_broadening.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{taint_broadening.issue_collapse}": [
     "Function{pysa._test_sink}", "Function{pysa._test_source}"
   ],

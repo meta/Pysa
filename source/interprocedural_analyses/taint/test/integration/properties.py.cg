@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{properties.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{properties.CollidePropertySetterName.collided_property.setter}": [
     "Method{properties.CollidePropertySetterName.foo}"
   ],

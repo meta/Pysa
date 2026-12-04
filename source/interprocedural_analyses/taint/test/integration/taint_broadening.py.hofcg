@@ -5,7 +5,24 @@ Higher order call graphs
   "returned_callables": [],
   "calls": {
     "314:4-314:16": {
-      "call": { "unresolved": [ "EmptyPyreflyCallTarget" ] }
+      "call": {
+        "new_calls": [
+          {
+            "target": "typing.TypeVar.__new__",
+            "index": 0,
+            "return_type": [],
+            "is_static_method": true
+          }
+        ],
+        "init_calls": [
+          {
+            "target": "builtins.object.__init__",
+            "index": 0,
+            "implicit_receiver": true,
+            "return_type": []
+          }
+        ]
+      }
     }
   }
 }

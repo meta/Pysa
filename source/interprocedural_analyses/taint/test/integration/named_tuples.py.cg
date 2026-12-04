@@ -1,6 +1,7 @@
 @generated
 Call dependencies
 {
+  "Function{named_tuples.$toplevel}": [ "Function{collections.namedtuple}" ],
   "Function{named_tuples.aliased_indicies_backward_unknown_attribute}": [
     "Function{pysa._test_sink}", "Method{builtins.tuple.__getitem__}"
   ],

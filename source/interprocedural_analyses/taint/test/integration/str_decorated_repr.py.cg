@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{str_decorated_repr.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{str_decorated_repr.cachedmethod.g}": [
     "Function{builtins.getattr}", "Function{builtins.hasattr}",
     "Function{builtins.setattr}"

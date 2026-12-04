@@ -5,7 +5,15 @@ Higher order call graphs
   "returned_callables": [],
   "calls": {
     "31:22-31:81": {
-      "call": { "unresolved": [ "UnresolvedMagicDunderAttrDueToNoBase" ] }
+      "call": {
+        "calls": [
+          {
+            "target": "collections.namedtuple",
+            "index": 0,
+            "return_type": []
+          }
+        ]
+      }
     },
     "48:26-48:38|identifier|MyNamedTuple": {
       "identifier": {

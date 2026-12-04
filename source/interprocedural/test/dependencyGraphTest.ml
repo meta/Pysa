@@ -385,7 +385,8 @@ let test_construction context =
     |}
     ~expected:
       [
-        `Function "test.$toplevel", [];
+        ( `Function "test.$toplevel",
+          [`Method "builtins.object.__init__"; `Method "typing.TypeVar.__new__"] );
         `Function "test.C.$class_toplevel", [];
         `Function "test.D.$class_toplevel", [];
         `Function "test.calls_C_int", [`Override "test.C.method"];

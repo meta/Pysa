@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{mutate_self.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{mutate_self.free_function_mutates_self}": [
     "Function{pysa._test_source}"
   ],

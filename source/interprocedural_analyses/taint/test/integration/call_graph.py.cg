@@ -1,6 +1,9 @@
 @generated
 Call dependencies
 {
+  "Function{call_graph.$toplevel}": [
+    "Method{builtins.object.__init__}", "Method{typing.TypeVar.__new__}"
+  ],
   "Function{call_graph.is_dict}": [ "Function{builtins.isinstance}" ],
   "Function{call_graph.no_op_decorator_factory.inner}": [
     "Function{builtins.setattr}"
