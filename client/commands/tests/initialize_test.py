@@ -97,6 +97,7 @@ class InitializeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             root_path = Path(root).resolve()
             with setup.switch_working_directory(root_path):
+                # pyrefly: ignore [string-as-iterable]
                 setup.ensure_directories_exists(root_path, "a")
                 setup.ensure_files_exist(root_path, ["a/__init__.py"])
                 self.assertEqual(
@@ -107,6 +108,7 @@ class InitializeTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root:
             root_path = Path(root).resolve()
             with setup.switch_working_directory(root_path):
+                # pyrefly: ignore [string-as-iterable]
                 setup.ensure_directories_exists(root_path, "a")
                 self.assertEqual(
                     initialize._create_source_directory_element("a"),
