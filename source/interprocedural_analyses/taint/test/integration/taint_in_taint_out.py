@@ -76,7 +76,7 @@ def via_getattr(x, y):
 class Recursive:
     def __init__(self, select):
         self.init_list = [
-            f[0].target.attname for f in select[self.cols_start : self.cols_end]
+            f[0].target.attname for f in select[self.cols_start : self.cols_end]  # pyrefly: ignore[missing-attribute]
         ]
         self.related = get_related(select)
 
