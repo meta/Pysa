@@ -359,9 +359,18 @@ let test_call_graph_of_define =
                ( "3:5-3:10|artificial-call|comparison",
                  ExpressionCallees.from_call
                    (CallCallees.create
-                      ~unresolved:
-                        (CallGraph.Unresolved.True
-                           CallGraph.Unresolved.UnresolvedMagicDunderAttrDueToNoBase)
+                      ~call_targets:
+                        [
+                          CallTarget.create_regular
+                            ~implicit_receiver:true
+                            ~return_type:(Some ReturnType.bool)
+                            ~receiver_class:(class_id_exn pyrefly_api "builtins.int")
+                            (InterproceduralTest.resolve_method_regular_exn
+                               ~pyrefly_api
+                               ~class_name:!&"builtins.int"
+                               ~method_name:"__gt__"
+                               ());
+                        ]
                       ()) );
                ( "6:8-6:11|identifier|baz",
                  ExpressionCallees.from_identifier
@@ -405,14 +414,23 @@ let test_call_graph_of_define =
      def bar(): ...
       |}
            ~define_name:"test.foo"
-           ~expected:(fun _pyrefly_api ->
+           ~expected:(fun pyrefly_api ->
              [
                ( "3:5-3:10|artificial-call|comparison",
                  ExpressionCallees.from_call
                    (CallCallees.create
-                      ~unresolved:
-                        (CallGraph.Unresolved.True
-                           CallGraph.Unresolved.UnresolvedMagicDunderAttrDueToNoBase)
+                      ~call_targets:
+                        [
+                          CallTarget.create_regular
+                            ~implicit_receiver:true
+                            ~return_type:(Some ReturnType.bool)
+                            ~receiver_class:(class_id_exn pyrefly_api "builtins.int")
+                            (InterproceduralTest.resolve_method_regular_exn
+                               ~pyrefly_api
+                               ~class_name:!&"builtins.int"
+                               ~method_name:"__gt__"
+                               ());
+                        ]
                       ()) );
                ( "7:2-7:5",
                  ExpressionCallees.from_call
