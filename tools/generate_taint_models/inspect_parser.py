@@ -139,19 +139,19 @@ def _get_annotations_as_types(
         resolved_annotations = get_annotations(function, eval_str=True)
     except ImportError:
         resolved_annotations = function.__annotations__
-    finally:
-        # Deal with common annotation for parameters like Optional[] and Annotated[]
-        for parameter, annotation in resolved_annotations.items():
-            annotation = (
-                _strip_optional_annotation_from_type(annotation)
-                if strip_optional
-                else annotation
-            )
-            resolved_annotations[parameter] = (
-                _strip_annotated_annotation_from_type(annotation)
-                if strip_annotated
-                else annotation
-            )
+
+    # Deal with common annotation for parameters like Optional[] and Annotated[]
+    for parameter, annotation in resolved_annotations.items():
+        annotation = (
+            _strip_optional_annotation_from_type(annotation)
+            if strip_optional
+            else annotation
+        )
+        resolved_annotations[parameter] = (
+            _strip_annotated_annotation_from_type(annotation)
+            if strip_annotated
+            else annotation
+        )
     return resolved_annotations
 
 
