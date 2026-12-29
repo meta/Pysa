@@ -55,7 +55,7 @@ def duplicate_function():
     foo()
 
 
-def duplicate_function():
+def duplicate_function():  # pyrefly: ignore[redefinition]
     foo()
 
 
