@@ -188,25 +188,34 @@ module SharedMemory = struct
     let overrides_exist handle member = T.ReadOnly.mem handle member
 
     let expand_override_targets handle callees =
-      let rec expand_and_gather expanded target =
-        if not (Target.is_override target) then
-          target :: expanded
-        else
-          let corresponding_method =
-            (* In the override graph, keys can only be `Target.Regular.Method` and hence not
-               `Target.Parameterized`. *)
-            Target.get_corresponding_method_exn ~must_be_regular:false target
-          in
-          let overrides =
-            handle
-            |> get_override_targets ~member:corresponding_method
-            |> Option.value ~default:[]
-            |> List.map ~f:(fun callable_id ->
-                   Target.from_regular (Target.Regular.Override callable_id))
-          in
-          corresponding_method :: List.fold overrides ~f:expand_and_gather ~init:expanded
+      (* Track expanded overrides separately from the result: an explicit method target can
+         appear before its override target, and must not prevent expanding its descendants. *)
+      let rec expand_and_gather ~visited ~expanded = function
+        | [] -> Target.Set.elements expanded
+        | target :: remaining when not (Target.is_override target) ->
+            expand_and_gather ~visited ~expanded:(Target.Set.add target expanded) remaining
+        | target :: remaining ->
+            let corresponding_method =
+              (* In the override graph, keys can only be `Target.Regular.Method` and hence not
+                 `Target.Parameterized`. *)
+              Target.get_corresponding_method_exn ~must_be_regular:false target
+            in
+            if Target.Set.mem corresponding_method visited then
+              expand_and_gather ~visited ~expanded remaining
+            else
+              let remaining =
+                handle
+                |> get_override_targets ~member:corresponding_method
+                |> Option.value ~default:[]
+                |> List.fold ~init:remaining ~f:(fun remaining callable_id ->
+                       Target.create_override callable_id :: remaining)
+              in
+              expand_and_gather
+                ~visited:(Target.Set.add corresponding_method visited)
+                ~expanded:(Target.Set.add corresponding_method expanded)
+                remaining
       in
-      List.fold callees ~init:[] ~f:expand_and_gather |> List.dedup_and_sort ~compare:Target.compare
+      expand_and_gather ~visited:Target.Set.empty ~expanded:Target.Set.empty callees
   end
 
   let save_to_cache = T.save_to_cache
