@@ -108,4 +108,66 @@ let test_method_overrides context =
     ~expected:[]
 
 
-let () = "overrideGraph" >::: ["overrides" >:: test_method_overrides] |> Test.run
+let test_expand_override_targets _ =
+  let callable_id index =
+    PyreflyTypes.CallableId.encode
+      ~module_id:(PyreflyTypes.ModuleId.from_int 0)
+      (PyreflyTypes.LocalFunctionId.create_function (PyreflyTypes.FuncDefIndex.from_int index))
+  in
+  let a, b, c, d = callable_id 1, callable_id 2, callable_id 3, callable_id 4 in
+  let method_target = Target.create_method in
+  let override_target = Target.create_override in
+  let assert_expansion ~edges ~callees ~expected =
+    let graph =
+      edges
+      |> List.map ~f:(fun (member, overrides) -> method_target member, overrides)
+      |> OverrideGraph.Heap.of_alist_exn
+      |> OverrideGraph.SharedMemory.from_heap
+    in
+    Exn.protect
+      ~finally:(fun () -> OverrideGraph.SharedMemory.cleanup graph)
+      ~f:(fun () ->
+        let handle = OverrideGraph.SharedMemory.read_only graph in
+        let actual = OverrideGraph.SharedMemory.ReadOnly.expand_override_targets handle callees in
+        assert_equal
+          ~cmp:(List.equal Target.equal)
+          ~printer:(List.to_string ~f:(Format.asprintf "%a" Target.pp))
+          (List.dedup_and_sort ~compare:Target.compare expected)
+          actual)
+  in
+  (* A self edge must not prevent reaching other overrides. *)
+  assert_expansion
+    ~edges:[a, [a; b]]
+    ~callees:[override_target a]
+    ~expected:[method_target a; method_target b];
+  (* Cycles longer than one edge, including an outgoing edge, must also terminate. *)
+  assert_expansion
+    ~edges:[a, [b]; b, [a; c]]
+    ~callees:[override_target a]
+    ~expected:[method_target a; method_target b; method_target c];
+  (* Preserve the reachable targets of an acyclic diamond, even if a method is also explicit. *)
+  assert_expansion
+    ~edges:[a, [b; c]; b, [d]; c, [d]]
+    ~callees:[method_target a; override_target a; override_target b; Target.create_function d]
+    ~expected:
+      [
+        method_target a;
+        method_target b;
+        method_target c;
+        method_target d;
+        Target.create_function d;
+      ];
+  assert_expansion
+    ~edges:[a, [b]]
+    ~callees:[method_target a]
+    ~expected:[method_target a];
+  assert_expansion ~edges:[] ~callees:[] ~expected:[]
+
+
+let () =
+  "overrideGraph"
+  >::: [
+         "overrides" >:: test_method_overrides;
+         "expand_override_targets" >:: test_expand_override_targets;
+       ]
+  |> Test.run
